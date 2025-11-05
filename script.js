@@ -6,10 +6,10 @@ let balance = 1000
 let bannerIndex = 0
 let appliedCoupon = null
 const VALID_COUPONS = {
-  IIUC10: 0.1, // 10% discount
+  IIUC10: 0.1, 
 }
 
-// Fetch Products
+
 async function fetchProducts() {
   try {
     const res = await fetch(`${API_URL}/products`)
@@ -21,7 +21,6 @@ async function fetchProducts() {
   }
 }
 
-// Load Categories
 async function loadCategories() {
   try {
     const res = await fetch(`${API_URL}/products/categories`)
@@ -36,7 +35,6 @@ async function loadCategories() {
   } catch (err) {}
 }
 
-// Display Products
 function displayProducts(prods) {
   const grid = document.getElementById("productsGrid")
   grid.innerHTML = ""
@@ -108,7 +106,6 @@ function displayProducts(prods) {
   })
 }
 
-// Update Cart
 function updateCart() {
   document.getElementById("cartCount").textContent = cart.reduce((sum, item) => sum + item.qty, 0)
 
@@ -188,12 +185,10 @@ function updateCart() {
   document.getElementById("cartTotal").textContent = total.toFixed(0) + " BDT"
 }
 
-// Update Wishlist Count
 function updateWishlistCount() {
   document.getElementById("wishlistCount").textContent = wishlist.length
 }
 
-// Display Wishlist
 function displayWishlist() {
   const container = document.getElementById("wishlistItems")
   if (wishlist.length === 0) {
@@ -227,7 +222,6 @@ function displayWishlist() {
   })
 }
 
-// Event Listeners Setup
 document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("applyCoupon").addEventListener("click", () => {
     const couponCode = document.getElementById("couponInput").value.trim().toUpperCase()
@@ -255,14 +249,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   })
 
-  // Allow Enter key to apply coupon
   document.getElementById("couponInput").addEventListener("keypress", (e) => {
     if (e.key === "Enter") {
       document.getElementById("applyCoupon").click()
     }
   })
 
-  // Checkout
+  
   document.getElementById("checkoutBtn").addEventListener("click", () => {
     if (cart.length === 0) {
       showNotification("❌ Cart is empty!")
@@ -289,7 +282,6 @@ document.addEventListener("DOMContentLoaded", () => {
     showNotification("🎉 Order placed successfully!")
   })
 
-  // Add Money
   document.getElementById("addMoneyBtn").addEventListener("click", () => {
     document.getElementById("addMoneyModal").classList.remove("hidden")
   })
@@ -312,7 +304,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("addAmount").value = ""
   })
 
-  // Reviews
   async function fetchReviews() {
     try {
       const res = await fetch(`${API_URL}/products`)
@@ -353,7 +344,6 @@ document.addEventListener("DOMContentLoaded", () => {
     })
   }
 
-  // Banner Navigation
   document.getElementById("nextBanner").addEventListener("click", () => {
     bannerIndex = (bannerIndex + 1) % 3
     document.getElementById("bannerSlider").style.transform = `translateX(-${bannerIndex * 100}%)`
@@ -364,13 +354,11 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("bannerSlider").style.transform = `translateX(-${bannerIndex * 100}%)`
   })
 
-  // Auto-slide Banner
   setInterval(() => {
     bannerIndex = (bannerIndex + 1) % 3
     document.getElementById("bannerSlider").style.transform = `translateX(-${bannerIndex * 100}%)`
   }, 5000)
 
-  // Search & Filter
   document.getElementById("searchInput").addEventListener("input", (e) => {
     const term = e.target.value.toLowerCase()
     const filtered = products.filter(
@@ -403,7 +391,6 @@ document.addEventListener("DOMContentLoaded", () => {
     displayProducts(products)
   })
 
-  // Modals
   document.getElementById("cartBtn").addEventListener("click", () => {
     document.getElementById("cartModal").classList.remove("hidden")
   })
@@ -421,7 +408,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("wishlistModal").classList.add("hidden")
   })
 
-  // Contact Form
   document.getElementById("contactForm").addEventListener("submit", (e) => {
     e.preventDefault()
     document.getElementById("contactSuccess").classList.remove("hidden")
@@ -431,7 +417,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 3000)
   })
 
-  // Back to Top
   window.addEventListener("scroll", () => {
     const btn = document.getElementById("backToTop")
     btn.classList.toggle("hidden", window.scrollY < 300)
@@ -441,12 +426,10 @@ document.addEventListener("DOMContentLoaded", () => {
     window.scrollTo({ top: 0, behavior: "smooth" })
   })
 
-  // Initialize
   fetchProducts()
   fetchReviews()
 })
 
-// Notification
 function showNotification(msg) {
   const notif = document.createElement("div")
   notif.className =
